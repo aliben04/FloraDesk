@@ -459,72 +459,8 @@
           </div>
 
           <!-- Responsive Plant Cards Grid -->
-          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+          <div id="listPlants" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
 
-            <!-- Plant Card 1: Monstera Deliciosa -->
-            <article class="bg-white rounded-2xl border border-[#EDE4D8] shadow-[0_4px_18px_-4px_rgba(46,36,32,0.06)] hover:shadow-[0_10px_28px_-6px_rgba(46,36,32,0.1)] hover:border-[#C2603E]/40 transition-all overflow-hidden flex flex-col">
-              <div class="relative aspect-[16/10] bg-[#E8D5B7]/35 overflow-hidden">
-                <img
-                  src="https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&w=600&q=80"
-                  alt="Monstera Deliciosa indoor tropical plant"
-                  class="w-full h-full object-cover"
-                  loading="lazy"
-                >
-                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#E8D5B7] text-[#2E2420] shadow-xs">
-                  Indoor Plant
-                </span>
-              </div>
-
-              <div class="p-5 flex-1 flex flex-col justify-between gap-4">
-                <div>
-                  <h3 class="text-lg font-bold text-[#2E2420] leading-snug">Monstera Deliciosa</h3>
-                  <p class="text-sm italic text-[#7A6E66]">Monstera deliciosa</p>
-
-                  <div class="mt-4 grid grid-cols-2 gap-3 text-xs">
-                    <div class="p-2.5 rounded-xl bg-[#FBF7F2] border border-[#EDE4D8]">
-                      <span class="block text-[#7A6E66] font-medium">Exposure</span>
-                      <span class="mt-1 flex items-center gap-1.5 font-semibold text-[#2E2420]">
-                        <!-- Lucide: sun-medium -->
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-[#C2603E]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                          <circle cx="12" cy="12" r="4"/>
-                          <path d="M12 3v1"/><path d="M12 20v1"/><path d="M3 12h1"/><path d="M20 12h1"/>
-                          <path d="m18.364 5.636-.707.707"/><path d="m6.343 17.657-.707.707"/>
-                          <path d="m5.636 5.636.707.707"/><path d="m17.657 17.657.707.707"/>
-                        </svg>
-                        Indirect Light
-                      </span>
-                    </div>
-                    <div class="p-2.5 rounded-xl bg-[#4A5D3A]/10 border border-[#4A5D3A]/20">
-                      <span class="block text-[#4A5D3A] font-medium">In Stock</span>
-                      <span class="mt-1 block font-bold text-[#4A5D3A] tabular-nums">18 units</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="pt-4 border-t border-[#F4ECE1] flex items-center justify-between gap-3">
-                  <div>
-                    <span class="block text-[11px] font-medium text-[#7A6E66]">Unit Price</span>
-                    <span class="text-lg font-bold text-[#2E2420] tabular-nums">240 DH</span>
-                  </div>
-                  <div class="flex items-center gap-2">
-                    <button type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-[#EDE4D8] text-[#2E2420] hover:bg-[#FBF7F2] hover:border-[#C2603E]/50 transition-colors">
-                      <!-- Lucide: pencil -->
-                      <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/>
-                      </svg>
-                      <span>Edit</span>
-                    </button>
-                    <button type="button" aria-label="Delete Monstera Deliciosa" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-[#DC2626]/25 text-[#DC2626] hover:bg-[#DC2626]/10 transition-colors">
-                      <!-- Lucide: trash-2 -->
-                      <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
-                      </svg>
-                      <span>Delete</span>
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </article>
 
           </div>
 
@@ -740,6 +676,7 @@
 
     </div>
   </div>
+  <script type="module" src="src/main.js"></script>
 
 </body>
 </html>
