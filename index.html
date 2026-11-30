@@ -186,7 +186,7 @@
               <div class="flex items-start justify-between gap-4">
                 <div>
                   <p class="text-xs font-semibold uppercase tracking-wider text-[#7A6E66]">Total References</p>
-                  <p class="mt-2 text-2xl sm:text-3xl font-bold text-[#2E2420] tabular-nums">48 plants</p>
+                  <p id="totallPants" class="mt-2 text-2xl sm:text-3xl font-bold text-[#2E2420] tabular-nums"></p>
                 </div>
                 <div class="w-12 h-12 rounded-xl bg-[#E8D5B7]/55 text-[#4A5D3A] flex items-center justify-center shrink-0">
                   <!-- Lucide: sprout -->
@@ -211,7 +211,7 @@
               <div class="flex items-start justify-between gap-4">
                 <div>
                   <p class="text-xs font-semibold uppercase tracking-wider text-[#7A6E66]">Total Quantity</p>
-                  <p class="mt-2 text-2xl sm:text-3xl font-bold text-[#2E2420] tabular-nums">1,250 units</p>
+                  <p id="totalUnit" class="mt-2 text-2xl sm:text-3xl font-bold text-[#2E2420] tabular-nums">1,250 units</p>
                 </div>
                 <div class="w-12 h-12 rounded-xl bg-[#E8D5B7]/55 text-[#C2603E] flex items-center justify-center shrink-0">
                   <!-- Lucide: package -->
@@ -236,7 +236,7 @@
               <div class="flex items-start justify-between gap-4">
                 <div>
                   <p class="text-xs font-semibold uppercase tracking-wider text-[#7A6E66]">Total Inventory Value</p>
-                  <p class="mt-2 text-2xl sm:text-3xl font-bold text-[#2E2420] tabular-nums">25,800 DH</p>
+                  <p id="totalPrix" class="mt-2 text-2xl sm:text-3xl font-bold text-[#2E2420] tabular-nums">25,800 DH</p>
                 </div>
                 <div class="w-12 h-12 rounded-xl bg-[#E8D5B7]/55 text-[#4A5D3A] flex items-center justify-center shrink-0">
                   <!-- Lucide: wallet -->
@@ -471,9 +471,9 @@
               <!-- Previous Page (Disabled on Page 1) -->
               <button
                 type="button"
-                disabled
+                id="previous"
                 aria-label="Previous page"
-                class="inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#FBF7F2] border border-[#EDE4D8] text-[#7A6E66] opacity-50 cursor-not-allowed whitespace-nowrap"
+                class="inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#C2603E] hover:bg-[#A84F30] text-white shadow-[0_4px_12px_-3px_rgba(194,96,62,0.4)] transition-colors whitespace-nowrap"
               >
                 <!-- Lucide: chevron-left -->
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -484,11 +484,12 @@
 
               <!-- Current Page Indicator -->
               <span aria-current="page" class="px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-[#7A6E66] bg-[#E8D5B7]/35 tabular-nums whitespace-nowrap">
-                Page <strong class="font-bold text-[#2E2420]">1</strong> of <strong class="font-bold text-[#2E2420]">3</strong>
+                Page <strong id="nbrPage" class="font-bold text-[#2E2420]">1</strong> of <strong id="totalePages" class="font-bold text-[#2E2420]">3</strong>
               </span>
 
               <!-- Next Page (Active) -->
               <button
+              id="nextP"
                 type="button"
                 aria-label="Next page"
                 class="inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#C2603E] hover:bg-[#A84F30] text-white shadow-[0_4px_12px_-3px_rgba(194,96,62,0.4)] transition-colors whitespace-nowrap"

@@ -1,3 +1,5 @@
+import { getAllPlants, request } from "./service/api.js";
+
 export function displayPlant(plant) {
   let listPlants = document.querySelector("#listPlants");
   let article = document.createElement("article");
@@ -67,3 +69,32 @@ export function displayPlant(plant) {
               </div>`;
   listPlants.append(article);
 }
+export async function displayAll(page) {
+  try {
+    let listPlants = document.querySelector("#listPlants");
+    listPlants.textContent = "";
+    let data = await getAllPlants(page);
+    data.forEach((element) => {
+      displayPlant(element);
+    });
+  } catch (error) {
+    confirm.log(error);
+  }
+}
+let allPlants = await request("GET", "/plants");
+export const afficherReferences = async() => {
+  let totallPants = document.getElementById("totallPants");
+  let totalUnit = document.getElementById("totalUnit");
+  let totalPrix = document.getElementById("totalPrix");
+  totallPants.textContent = `${allPlants.length} Plants`;
+
+  let prix= allPlants.reduce((total,plant)=>{
+    return total+plant.price
+  },0)
+  let quantity= allPlants.reduce((totalQuantity,plant)=>{
+    return totalQuantity+plant.quantity
+  },0)
+  totalPrix.textContent=`${prix} DH `
+  totalUnit.textContent=`${quantity} Units`
+};
+
