@@ -4,7 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "api": "json-server --watch db.json --port 3000"
   },
   "keywords": [],
   "author": "",
@@ -13,5 +14,16 @@
   "dependencies": {
     "@tailwindcss/cli": "^4.3.5",
     "tailwindcss": "^4.3.5"
-  }
+  },
+  "devDependencies": {
+    "json-server": "^0.17.4"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aliben04/FloraDesk.git"
+  },
+  "bugs": {
+    "url": "https://github.com/aliben04/FloraDesk/issues"
+  },
+  "homepage": "https://github.com/aliben04/FloraDesk#readme"
 }
