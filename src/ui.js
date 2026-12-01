@@ -97,17 +97,24 @@ export const afficherReferences = async() => {
   totalPrix.textContent=`${prix} DH `
   totalUnit.textContent=`${quantity} Units`
 };
+const loader = document.querySelector("#weather-loading");
 
+export function showLoading() {
+  loader.classList.remove("hidden");
+  document.getElementById("weather-error").classList.add("hidden");
+}
 
-
+export function hideLoading() {
+  loader.classList.add("hidden");
+}
+let weather_heading = document.querySelector("#weather-heading");
+let temperature = document.querySelector("#temperature");
+let summary = document.querySelector("#summary");
+let windSpead = document.querySelector("#windSpead");
+let precipitation = document.querySelector("#precipitation");
+let todayCity = document.querySelector("#todayCity");
+let dailySummary = document.querySelector("#dailySummary");
 export function displayWeatherInfo(weather, serachV) {
-  let weather_heading = document.querySelector("#weather-heading");
-  let temperature = document.querySelector("#temperature");
-  let summary = document.querySelector("#summary");
-  let windSpead = document.querySelector("#windSpead");
-  let precipitation = document.querySelector("#precipitation");
-  let todayCity = document.querySelector("#todayCity");
-  let dailySummary = document.querySelector("#dailySummary");
 
   weather_heading.textContent = `${weather.timezone} / ${serachV}`;
   temperature.textContent = `${weather.temperature}°C`;
@@ -118,3 +125,12 @@ export function displayWeatherInfo(weather, serachV) {
   dailySummary.textContent = weather.dailySummary;
 }
 
+export function clearWeather() {
+  weather_heading.textContent = ``;
+  temperature.textContent = ``;
+  summary.textContent = ``;
+  windSpead.textContent = ``;
+  precipitation.textContent = ``;
+  todayCity.textContent = "";
+  dailySummary.textContent = "";
+}
