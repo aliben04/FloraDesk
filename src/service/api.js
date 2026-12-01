@@ -1,34 +1,57 @@
-export async function request (method, route, body = null) {
+export async function request(method, route, body = null) {
+  let base_url = `http://localhost:3000${route}`;
+  try {
+    let options = {
+      method: method,
+      headers: {
+        "Content-Type": "application/json",
+      },
+    };
 
-    let base_url=  `http://localhost:3000${route}` 
-    try{
-        let options = {
-            method: method,
-            headers: {
-                "Content-Type": "application/json"
-            }
-        };
-
-        if(body!==null){
-            options.body=JSON.stringify(body)
-        }
-
-        let response=await fetch(base_url,options).catch(
-            error => {
-                throw new Error("Network error");
-        })
-        if(!response.ok){
-            throw new Error("API request failed");
-        }
-        let data =await response.json()
-        return data
-
-
-    }catch(error){
-        throw error
+    if (body !== null) {
+      options.body = JSON.stringify(body);
     }
-    
+
+    let response = await fetch(base_url, options).catch((error) => {
+      throw new Error("Network error");
+    });
+    if (!response.ok) {
+      throw new Error("API request failed");
+    }
+    let data = await response.json();
+    return data;
+  } catch (error) {
+    throw error;
+  }
 }
-export async function getAllPlants(page){
-    return await request("GET",`/plants?_page=${page}&_limit=9`)
+export async function getAllPlants(page) {
+  return await request("GET", `/plants?_page=${page}&_limit=9`);
+}
+
+export async function getMeteoByCity(city) {
+  let baseUrl = `https://www.meteosource.com/api/v1/free/point?place_id=${encodeURIComponent(city)}&sections=current%2Cdaily%2Calerts&language=en&units=metric&key=717rf9mgk8kvqvs814a9j4nsici5r767n9f2q5l7`;
+    if (city.trim().length < 2) {
+    return { ok: false, message: "Please enter at least 2 characters." };
+  }
+  try {
+    let response = await fetch(baseUrl)
+    if (!response.ok) {
+      return { ok: false, message: `City "${city.trim()}" not found or weather unavailable.` };
+    }
+    let weather=await toWeather(await response.json())
+    return { ok: true, data: weather };
+  } catch (error) {
+    return { ok: false, message: "Unable to connect. Check your internet connection." };
+  }
+}
+
+async function toWeather(weather) {
+  return {
+    timezone:weather.timezone.split("/")[0].toString(),
+    summary: weather.current.summary,
+    temperature: weather.current.temperature,
+    windSpead: weather.current.wind.speed,
+    precipitation: weather.current.precipitation.total,
+    dailySummary:weather.daily.data[0].summary
+  };
 }

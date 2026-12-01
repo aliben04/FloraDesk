@@ -89,7 +89,7 @@ export const afficherReferences = async() => {
   totallPants.textContent = `${allPlants.length} Plants`;
 
   let prix= allPlants.reduce((total,plant)=>{
-    return total+plant.price
+    return total+(plant.price*plant.quantity)
   },0)
   let quantity= allPlants.reduce((totalQuantity,plant)=>{
     return totalQuantity+plant.quantity
@@ -97,4 +97,25 @@ export const afficherReferences = async() => {
   totalPrix.textContent=`${prix} DH `
   totalUnit.textContent=`${quantity} Units`
 };
+
+
+export function displayWeatherInfo(weather,serachV){
+  let weather_heading=document.querySelector("#weather-heading")
+  let temperature=document.querySelector("#temperature")
+  let summary=document.querySelector("#summary")
+  let windSpead=document.querySelector("#windSpead")
+  let precipitation=document.querySelector("#precipitation")
+  let todayCity=document.querySelector("#todayCity")
+  let dailySummary=document.querySelector("#dailySummary")
+
+
+  weather_heading.textContent=`${weather.timezone} / ${serachV}`
+  temperature.textContent=`${weather.temperature}°C`
+  summary.textContent=`${weather.summary}`
+  windSpead.textContent=`${weather.windSpead} km/h`
+  precipitation.textContent=`(${weather.precipitation} mm)`
+  todayCity.textContent=serachV
+  dailySummary.textContent=weather.dailySummary
+
+}
 
