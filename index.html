@@ -488,10 +488,93 @@
             aria-labelledby="weather-heading"
             class="bg-white rounded-2xl border border-[#EDE4D8] shadow-[0_4px_18px_-4px_rgba(46,36,32,0.06)] overflow-hidden"
           >
+            <!-- Top: City Search Bar -->
             <div
-              class="p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center"
+              class="px-5 sm:px-6 py-4 border-b border-[#EDE4D8] bg-[#FBF7F2]/60 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
             >
-              <!-- Left: City, Temperature & City Selector -->
+              <label
+                for="city-search"
+                class="text-xs font-semibold uppercase tracking-wider text-[#7A6E66] shrink-0"
+              >
+                Nursery Location
+              </label>
+
+              <div class="relative w-full sm:max-w-xs md:max-w-sm">
+                <span
+                  class="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-[#7A6E66]"
+                >
+                  <!-- Lucide: search -->
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="w-4 h-4"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.3-4.3" />
+                  </svg>
+                </span>
+                <input
+                  id="city-search"
+                  type="search"
+                  placeholder="Search a city (e.g. Safi)"
+                  class="w-full pl-10 pr-4 py-2.5 text-sm bg-white border border-[#EDE4D8] rounded-xl text-[#2E2420] placeholder:text-[#7A6E66]/70 focus:outline-none focus:border-[#C2603E] focus:ring-2 focus:ring-[#C2603E]/15 transition"
+                />
+              </div>
+            </div>
+
+            <!-- Loading State -->
+            <div
+              id="weather-loading"
+              role="status"
+              aria-live="polite"
+              class="hidden flex-col items-center justify-center gap-3 p-8 sm:p-10 text-center"
+            >
+              <div id="loading" class="flex items-center justify-center w-full py-3">
+                <div class="border-4 border-[#E8D5B7] border-t-[#C2603E] rounded-full h-10 w-10 animate-spin"></div>
+              </div>
+              <p class="text-sm font-medium text-[#7A6E66]">
+                Fetching weather forecast...
+              </p>
+            </div>
+
+            <!-- Error State -->
+            <div
+              id="weather-error"
+              role="alert"
+              aria-live="assertive"
+              class=" mx-5 sm:mx-6 my-5 p-4 rounded-xl bg-[#DC2626]/5 border border-[#DC2626]/25 text-sm font-medium text-[#DC2626] items-center gap-3"
+            >
+              <!-- Lucide: alert-circle -->
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="w-5 h-5 shrink-0"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" x2="12" y1="8" y2="12" />
+                <line x1="12" x2="12.01" y1="16" y2="16" />
+              </svg>
+              <span id="weather-error-message"></span>
+            </div>
+
+            <!-- Weather Data Grid -->
+            <div
+              id="weather-content"
+              class=" hidden p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center"
+            >
+              <!-- Left: City & Temperature -->
               <div class="lg:col-span-5 flex flex-col gap-4">
                 <div class="flex items-center gap-4">
                   <div
@@ -541,34 +624,19 @@
                         />
                         <circle cx="12" cy="10" r="3" />
                       </svg>
-                      <h2 id="weather-heading">Safi, Morocco</h2>
+                      <h2 id="weather-heading">Choose a city</h2>
                     </div>
                     <div class="flex items-baseline gap-2.5 mt-0.5">
                       <span
-                        id="temperature" class="text-3xl sm:text-4xl font-bold text-[#2E2420] tabular-nums"
-                        >24°C</span
+                        id="temperature"
+                        class="text-3xl sm:text-4xl font-bold text-[#2E2420] tabular-nums"
+                        >--°C</span
                       >
-                      <span id="summary" class="text-sm font-medium text-[#7A6E66]"
-                        >Clear &amp; Warm</span
-                      >
+                      <span
+                        id="summary"
+                        class="text-sm font-medium text-[#7A6E66]"
+                      ></span>
                     </div>
-                  </div>
-                </div>
-
-                <!-- City Selection Input -->
-                <div class="flex flex-col sm:flex-row sm:items-center gap-2">
-                  <label
-                    for="weather-city"
-                    class="text-xs font-semibold text-[#7A6E66] shrink-0"
-                    >Nursery Location:</label
-                  >
-                  <div class="relative flex-1">
-                    <input
-                      id="city-search"
-                      type="search"
-                      placeholder="Search Weather by nam's city"
-                      class="w-full pl-10 pr-4 py-2.5 text-sm bg-white border border-[#EDE4D8] rounded-xl text-[#2E2420] placeholder:text-[#7A6E66]/70 focus:outline-none focus:border-[#C2603E] focus:ring-2 focus:ring-[#C2603E]/15 transition"
-                    />
                   </div>
                 </div>
               </div>
@@ -602,8 +670,11 @@
                     <p class="text-[11px] font-medium text-[#7A6E66]">
                       Wind Speed
                     </p>
-                    <p id="windSpead" class="text-sm font-bold text-[#2E2420] tabular-nums">
-                      18 km/h
+                    <p
+                      id="windSpead"
+                      class="text-sm font-bold text-[#2E2420] tabular-nums"
+                    >
+                      -- km/h
                     </p>
                   </div>
                 </div>
@@ -638,8 +709,11 @@
                     <p class="text-[11px] font-medium text-[#7A6E66]">
                       Precipitation
                     </p>
-                    <p id="precipitation" class="text-sm font-bold text-[#2E2420] tabular-nums">
-                      10% (0.2 mm)
+                    <p
+                      id="precipitation"
+                      class="text-sm font-bold text-[#2E2420] tabular-nums"
+                    >
+                      -- mm
                     </p>
                   </div>
                 </div>
@@ -671,10 +745,13 @@
                       d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"
                     />
                   </svg>
-                  <span>Today in <span id="todayCity"></span></span>
+                  <span>Today in <span id="todayCity">--</span></span>
                 </div>
-                <p class="mt-2 text-sm leading-relaxed text-[#2E2420]" id="dailySummary">
-                  
+                <p
+                  class="mt-2 text-sm leading-relaxed text-[#2E2420]"
+                  id="dailySummary"
+                >
+                  Search for a city above to view the local forecast and daily summary.
                 </p>
               </div>
             </div>
