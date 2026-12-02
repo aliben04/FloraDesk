@@ -1063,6 +1063,7 @@
                     placeholder="e.g., Olive Tree"
                     class="w-full px-3.5 py-2.5 text-sm bg-[#FBF7F2] border border-[#EDE4D8] rounded-xl text-[#2E2420] placeholder:text-[#7A6E66]/70 focus:outline-none focus:bg-white focus:border-[#C2603E] focus:ring-2 focus:ring-[#C2603E]/15 transition"
                   />
+                  <span class="error-message text-sm font-normal text-muted"></span>
                 </div>
 
                 <!-- Scientific Name -->
@@ -1079,6 +1080,7 @@
                     placeholder="e.g., Olea europaea"
                     class="w-full px-3.5 py-2.5 text-sm italic bg-[#FBF7F2] border border-[#EDE4D8] rounded-xl text-[#2E2420] placeholder:not-italic placeholder:text-[#7A6E66]/70 focus:outline-none focus:bg-white focus:border-[#C2603E] focus:ring-2 focus:ring-[#C2603E]/15 transition"
                   />
+                  <span class="error-message text-sm font-normal text-muted"></span>
                 </div>
 
                 <!-- Category -->
@@ -1102,23 +1104,9 @@
                       <option value="Arbre fruitier">Arbre fruitier</option>
                       
                     </select>
-                    <span
-                      class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-[#7A6E66]"
-                    >
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        class="w-4 h-4"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="m6 9 6 6 6-6" />
-                      </svg>
-                    </span>
+                    
+                    <span class="error-message text-sm font-normal text-muted"></span>
+                     
                   </div>
                 </div>
 
@@ -1143,23 +1131,7 @@
                       <option value="Lumière indirecte">Lumière indirecte</option>
                       <option value="Ombre">Ombre</option>
                     </select>
-                    <span
-                      class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-[#7A6E66]"
-                    >
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        class="w-4 h-4"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="m6 9 6 6 6-6" />
-                      </svg>
-                    </span>
+                    <span class="error-message text-sm font-normal text-muted"></span>
                   </div>
                 </div>
 
@@ -1178,6 +1150,7 @@
                     placeholder="e.g., 25"
                     class="w-full px-3.5 py-2.5 text-sm bg-[#FBF7F2] border border-[#EDE4D8] rounded-xl text-[#2E2420] placeholder:text-[#7A6E66]/70 tabular-nums focus:outline-none focus:bg-white focus:border-[#C2603E] focus:ring-2 focus:ring-[#C2603E]/15 transition"
                   />
+                  <span class="error-message text-sm font-normal text-muted"></span>
                 </div>
 
                 <!-- Unit Price -->
@@ -1197,10 +1170,8 @@
                       placeholder="e.g., 150"
                       class="w-full pl-3.5 pr-14 py-2.5 text-sm bg-[#FBF7F2] border border-[#EDE4D8] rounded-xl text-[#2E2420] placeholder:text-[#7A6E66]/70 tabular-nums focus:outline-none focus:bg-white focus:border-[#C2603E] focus:ring-2 focus:ring-[#C2603E]/15 transition"
                     />
-                    <span
-                      class="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-xs font-bold text-[#7A6E66]"
-                      >DH</span
-                    >
+                    <span class="error-message text-sm font-normal text-muted"></span>
+                  
                   </div>
                 </div>
 
@@ -1218,6 +1189,7 @@
                     placeholder="https://images.unsplash.com/photo-..."
                     class="w-full px-3.5 py-2.5 text-sm bg-[#FBF7F2] border border-[#EDE4D8] rounded-xl text-[#2E2420] placeholder:text-[#7A6E66]/70 focus:outline-none focus:bg-white focus:border-[#C2603E] focus:ring-2 focus:ring-[#C2603E]/15 transition"
                   />
+                  <span class="error-message text-sm font-normal text-muted"></span>
                 </div>
               </div>
 
@@ -1232,7 +1204,7 @@
                   Cancel
                 </button>
                 <button
-                  type="button"
+                  type="submit"
                    id="save"
                   class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl text-sm font-semibold bg-[#C2603E] hover:bg-[#A84F30] text-white shadow-[0_4px_12px_-3px_rgba(194,96,62,0.4)] transition-colors"
                 >
