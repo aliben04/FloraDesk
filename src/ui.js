@@ -50,16 +50,17 @@ export function displayPlant(plant) {
                     <span class="text-lg font-bold text-[#2E2420] tabular-nums">${plant.price} DH</span>
                   </div>
                   <div class="flex items-center gap-2">
+                  <a href="#form">
                     <button id="updatePlant" data-id="${plant.id}" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-[#EDE4D8] text-[#2E2420] hover:bg-[#FBF7F2] hover:border-[#C2603E]/50 transition-colors">
                       <!-- Lucide: pencil -->
-                      <a href="#form">
+                      
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                           <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/>
                         </svg>
                         <span>Edit</span>
-                      </a>
-                    </button>
-                    <button type="button" aria-label="Delete Monstera Deliciosa" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-[#DC2626]/25 text-[#DC2626] hover:bg-[#DC2626]/10 transition-colors">
+                      
+                    </button></a>
+                    <button id="btnDelete" data-id="${plant.id}" type="button" aria-label="Delete Monstera Deliciosa" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-[#DC2626]/25 text-[#DC2626] hover:bg-[#DC2626]/10 transition-colors">
                       <!-- Lucide: trash-2 -->
                       <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>

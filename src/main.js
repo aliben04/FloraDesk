@@ -1,4 +1,4 @@
-import { getMeteoByCity, getPlant, request, updatePlant } from "./service/api.js";
+import { addPlant, deletePlant, getMeteoByCity, getPlant, request, updatePlant } from "./service/api.js";
 import {
   afficherReferences,
   clearWeather,
@@ -16,7 +16,7 @@ let nextP = document.querySelector("#nextP");
 let previous = document.querySelector("#previous");
 let allPlants = await request("GET", "/plants");
 
-let totalp = Math.floor(allPlants.length / 9);
+let totalp = Math.ceil(allPlants.length / 9);
 
 let page = 1;
 
@@ -80,12 +80,16 @@ city_search.addEventListener("input", () => {
 let listPlants = document.querySelector("#listPlants");
 let update=document.querySelector("#update")
 let form=document.getElementById("form")
+let delete_modal=document.getElementById("delete-modal")
 let plant
 let idUpdate
+let iddelete
 listPlants.addEventListener("click",async(e)=>{
   let btnUpdate=e.target.closest("#updatePlant")
-  idUpdate=btnUpdate.dataset.id
+  let btnDelete=e.target.closest("#btnDelete")
+  
   if(btnUpdate){
+    idUpdate=btnUpdate.dataset.id
     plant= await getPlant(idUpdate)
     
     
@@ -102,6 +106,10 @@ listPlants.addEventListener("click",async(e)=>{
     save.classList.add("hidden")
     formHeader.classList.add("hidden")
   }
+  if(btnDelete){
+    iddelete=btnDelete.dataset.id
+    delete_modal.classList.remove("hidden")
+  }
 })
 update.addEventListener("click",async()=>{
 
@@ -114,6 +122,23 @@ update.addEventListener("click",async()=>{
     updatePlant(newPlant)
 
 })
+
+let yes = document.querySelector("#confirm-delete")
+let no = document.querySelector("#cancel-delete")
+yes.addEventListener("click",async(e)=>{
+  try {
+      await deletePlant(iddelete)
+    } catch (error) {
+      console.log(error.message)
+    }
+    delete_modal.classList.add("hidden")
+})
+no.addEventListener("click",(e)=>{
+  delete_modal.classList.add("hidden")
+})
+
+
+
 
 function validatName(name,regex){
   if(regex.test(name)){
@@ -155,8 +180,19 @@ form.addEventListener("submit",async (e)=>{
     return
   }
 
-  if(validName && validScientif && validQuantite && validPrice && imageValid){
-
+  if(validName && validScientif && validQuantite && validPrice && imageValid && categoryValid && expositionValid){
+    const newPlant={}
+    let cmp=1
+    newPlant.id = Date.now()
+    for(let item of form.elements){
+        if (!item.name) continue;
+          newPlant[item.name] = item.value;
+    }
+    try {
+      await addPlant(newPlant)
+    } catch (error) {
+      console.log(error.message)
+    }
     form.reset()
   }
   

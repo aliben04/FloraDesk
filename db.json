@@ -11,17 +11,6 @@
       "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Minze.jpg/500px-Minze.jpg"
     },
     {
-      "id": "plt-002",
-      "name": "Menthe Poivrée",
-      "scientificName": "Mentha piperita",
-      "category": "Aromatique",
-      "exposition": "Mi-ombre",
-      "watering": "Fréquent",
-      "quantity": 7,
-      "price": 35,
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Pfefferminze_natur_peppermint.jpg/500px-Pfefferminze_natur_peppermint.jpg"
-    },
-    {
       "id": "plt-003",
       "name": "Basilic Grand Vert",
       "scientificName": "Ocimum basilicum",
@@ -76,25 +65,13 @@
     },
     {
       "id": "plt-008",
-      "name": "Sauge Officinale",
+      "name": "Dale Lloyd",
       "scientificName": "Salvia officinalis",
       "category": "Aromatique",
       "exposition": "Plein soleil",
-      "watering": "Faible",
-      "quantity": 0,
-      "price": 30,
+      "quantity": "0",
+      "price": "30",
       "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/%28MHNT%29_Salvia_officinalis_flowers.jpg/500px-%28MHNT%29_Salvia_officinalis_flowers.jpg"
-    },
-    {
-      "id": "plt-009",
-      "name": "Persil Plat",
-      "scientificName": "Petroselinum crispum var. neapolitanum",
-      "category": "Aromatique",
-      "exposition": "Mi-ombre",
-      "watering": "Modéré",
-      "quantity": 33,
-      "price": 13,
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Petroselinum.jpg/500px-Petroselinum.jpg"
     },
     {
       "id": "plt-010",
@@ -1140,6 +1117,16 @@
       "quantity": 0,
       "price": 122,
       "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Rosa_Ingrid_Bergman_2018-07-16_6611_%28cropped%29.jpg/500px-Rosa_Ingrid_Bergman_2018-07-16_6611_%28cropped%29.jpg"
+    },
+    {
+      "id": 1796242228467,
+      "name": "Ocean Rosario",
+      "scientificName": "Quon Odom",
+      "category": "Plante ornementale",
+      "exposition": "Ombre",
+      "quantity": "74",
+      "price": "186",
+      "image": "https://hips.hearstapps.com/hmg-prod/images/caladium-pink-splash-royalty-free-image-1720643818.jpg"
     }
   ]
 }

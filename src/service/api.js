@@ -68,3 +68,9 @@ export async function getPlant(id) {
 export async function updatePlant(plant) {
   return await request("PUT",`/plants/${plant.id}`,plant)
 }
+export async function addPlant(plant) {
+  return await request("POST",`/plants`,plant)
+}
+export async function deletePlant(id) {
+  return await request("DELETE",`/plants/${id}`)
+}
