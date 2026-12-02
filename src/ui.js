@@ -50,12 +50,14 @@ export function displayPlant(plant) {
                     <span class="text-lg font-bold text-[#2E2420] tabular-nums">${plant.price} DH</span>
                   </div>
                   <div class="flex items-center gap-2">
-                    <button type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-[#EDE4D8] text-[#2E2420] hover:bg-[#FBF7F2] hover:border-[#C2603E]/50 transition-colors">
+                    <button id="updatePlant" data-id="${plant.id}" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-[#EDE4D8] text-[#2E2420] hover:bg-[#FBF7F2] hover:border-[#C2603E]/50 transition-colors">
                       <!-- Lucide: pencil -->
-                      <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/>
-                      </svg>
-                      <span>Edit</span>
+                      <a href="#form">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/>
+                        </svg>
+                        <span>Edit</span>
+                      </a>
                     </button>
                     <button type="button" aria-label="Delete Monstera Deliciosa" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-[#DC2626]/25 text-[#DC2626] hover:bg-[#DC2626]/10 transition-colors">
                       <!-- Lucide: trash-2 -->
@@ -82,20 +84,20 @@ export async function displayAll(page) {
   }
 }
 let allPlants = await request("GET", "/plants");
-export const afficherReferences = async() => {
+export const afficherReferences = async () => {
   let totallPants = document.getElementById("totallPants");
   let totalUnit = document.getElementById("totalUnit");
   let totalPrix = document.getElementById("totalPrix");
   totallPants.textContent = `${allPlants.length} Plants`;
 
-  let prix= allPlants.reduce((total,plant)=>
-     total+(plant.price*plant.quantity)
-  ,0)
-  let quantity= allPlants.reduce((totalQuantity,plant)=>{
-    return totalQuantity+plant.quantity
-  },0)
-  totalPrix.textContent=`${prix} DH `
-  totalUnit.textContent=`${quantity} Units`
+  let prix = allPlants.reduce(
+    (total, plant) => total +Number( plant.price) * Number(plant.quantity),
+    0,
+  );
+  let quantity = allPlants.reduce((totalQuantity, plant) =>      totalQuantity + Number(plant.quantity)
+  , 0);
+  totalPrix.textContent = `${prix} DH `;
+  totalUnit.textContent = `${quantity} Units`;
 };
 const loader = document.querySelector("#weather-loading");
 
@@ -115,7 +117,6 @@ let precipitation = document.querySelector("#precipitation");
 let todayCity = document.querySelector("#todayCity");
 let dailySummary = document.querySelector("#dailySummary");
 export function displayWeatherInfo(weather, serachV) {
-
   weather_heading.textContent = `${weather.timezone} / ${serachV}`;
   temperature.textContent = `${weather.temperature}°C`;
   summary.textContent = `${weather.summary}`;
@@ -133,4 +134,11 @@ export function clearWeather() {
   precipitation.textContent = ``;
   todayCity.textContent = "";
   dailySummary.textContent = "";
+}
+let weather_error = document.getElementById("weather-error");
+export function hideWeather() {
+  hideLoading();
+  weather_error.classList.add("hidden");
+  clearWeather();
+  document.querySelector("#weather-content").classList.add("hidden");
 }

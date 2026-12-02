@@ -10,6 +10,7 @@
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css" integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg==" crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="style/output.css" />
   </head>
   <body
@@ -1000,7 +1001,7 @@
           >
             <!-- Form Header -->
             <div
-              class="px-5 sm:px-7 py-5 border-b border-[#EDE4D8] flex items-center justify-between gap-4 bg-[#FBF7F2]/60"
+              id="formHeader" class="px-5 sm:px-7 py-5 border-b border-[#EDE4D8] flex items-center justify-between gap-4 bg-[#FBF7F2]/60"
             >
               <div class="flex items-center gap-3">
                 <span
@@ -1039,14 +1040,14 @@
                 </div>
               </div>
               <span
-                class="hidden sm:inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[#E8D5B7]/65 text-[#2E2420]"
+                class="sm:inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[#E8D5B7]/65 text-[#2E2420]"
               >
                 New Catalog Entry
               </span>
             </div>
 
             <!-- Form Fields -->
-            <form action="#" method="post" class="p-5 sm:p-7 space-y-6">
+            <form action="#" method="post" class="p-5 sm:p-7 space-y-6" id="form">
               <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <!-- Plant Name -->
                 <div>
@@ -1057,7 +1058,7 @@
                   >
                   <input
                     id="plant-name"
-                    name="plant-name"
+                    name="name"
                     type="text"
                     placeholder="e.g., Olive Tree"
                     class="w-full px-3.5 py-2.5 text-sm bg-[#FBF7F2] border border-[#EDE4D8] rounded-xl text-[#2E2420] placeholder:text-[#7A6E66]/70 focus:outline-none focus:bg-white focus:border-[#C2603E] focus:ring-2 focus:ring-[#C2603E]/15 transition"
@@ -1073,7 +1074,7 @@
                   >
                   <input
                     id="scientific-name"
-                    name="scientific-name"
+                    name="scientificName"
                     type="text"
                     placeholder="e.g., Olea europaea"
                     class="w-full px-3.5 py-2.5 text-sm italic bg-[#FBF7F2] border border-[#EDE4D8] rounded-xl text-[#2E2420] placeholder:not-italic placeholder:text-[#7A6E66]/70 focus:outline-none focus:bg-white focus:border-[#C2603E] focus:ring-2 focus:ring-[#C2603E]/15 transition"
@@ -1090,15 +1091,16 @@
                   <div class="relative">
                     <select
                       id="plant-category"
-                      name="plant-category"
+                      name="category"
                       class="w-full appearance-none pl-3.5 pr-9 py-2.5 text-sm bg-[#FBF7F2] border border-[#EDE4D8] rounded-xl text-[#2E2420] focus:outline-none focus:bg-white focus:border-[#C2603E] focus:ring-2 focus:ring-[#C2603E]/15 transition"
                     >
                       <option value="">Select a category...</option>
-                      <option value="indoor">Indoor Plant</option>
-                      <option value="succulent">Succulent</option>
-                      <option value="aromatic">Aromatic</option>
-                      <option value="ornamental">Ornamental</option>
-                      <option value="fruit-tree">Fruit Tree</option>
+                      <option value="Plante d'intérieur">Plante d'intérieur</option>
+                      <option value="Succulente">Succulente</option>
+                      <option value="Aromatique">Aromatique</option>
+                      <option value="Plante ornementale">Plante ornementale</option>
+                      <option value="Arbre fruitier">Arbre fruitier</option>
+                      
                     </select>
                     <span
                       class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-[#7A6E66]"
@@ -1130,16 +1132,16 @@
                   <div class="relative">
                     <select
                       id="plant-exposure"
-                      name="plant-exposure"
+                      name="exposition"
                       class="w-full appearance-none pl-3.5 pr-9 py-2.5 text-sm bg-[#FBF7F2] border border-[#EDE4D8] rounded-xl text-[#2E2420] focus:outline-none focus:bg-white focus:border-[#C2603E] focus:ring-2 focus:ring-[#C2603E]/15 transition"
                     >
                       <option value="">Select light exposure...</option>
-                      <option value="full-sun">Full Sun</option>
-                      <option value="indirect-light">
-                        Bright Indirect Light
+                      <option value="Plein soleil">Plein soleil</option>
+                      <option value="Mi-ombre">
+                        Mi-ombre
                       </option>
-                      <option value="partial-shade">Partial Shade</option>
-                      <option value="shade">Shade</option>
+                      <option value="Lumière indirecte">Lumière indirecte</option>
+                      <option value="Ombre">Ombre</option>
                     </select>
                     <span
                       class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-[#7A6E66]"
@@ -1170,7 +1172,7 @@
                   >
                   <input
                     id="plant-quantity"
-                    name="plant-quantity"
+                    name="quantity"
                     type="number"
                     min="0"
                     placeholder="e.g., 25"
@@ -1188,7 +1190,7 @@
                   <div class="relative">
                     <input
                       id="plant-price"
-                      name="plant-price"
+                      name="price"
                       type="number"
                       min="0"
                       step="0.5"
@@ -1211,7 +1213,7 @@
                   >
                   <input
                     id="plant-image"
-                    name="plant-image"
+                    name="image"
                     type="url"
                     placeholder="https://images.unsplash.com/photo-..."
                     class="w-full px-3.5 py-2.5 text-sm bg-[#FBF7F2] border border-[#EDE4D8] rounded-xl text-[#2E2420] placeholder:text-[#7A6E66]/70 focus:outline-none focus:bg-white focus:border-[#C2603E] focus:ring-2 focus:ring-[#C2603E]/15 transition"
@@ -1231,23 +1233,19 @@
                 </button>
                 <button
                   type="button"
+                   id="save"
                   class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl text-sm font-semibold bg-[#C2603E] hover:bg-[#A84F30] text-white shadow-[0_4px_12px_-3px_rgba(194,96,62,0.4)] transition-colors"
                 >
-                  <!-- Lucide: check -->
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    class="w-4 h-4"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M20 6 9 17l-5-5" />
-                  </svg>
+                  <i class="fa-solid fa-check"></i>
                   <span>Save Plant</span>
+                </button>
+                <button
+                  type="button"
+                  id="update"
+                  class="hidden w-full sm:w-auto items-center justify-center gap-2 px-6 py-2.5 rounded-xl text-sm font-semibold bg-[#C2603E] hover:bg-[#A84F30] text-white shadow-[0_4px_12px_-3px_rgba(194,96,62,0.4)] transition-colors"
+                >
+                  <i class="fa-solid fa-check"></i>
+                  <span>update plant</span>
                 </button>
               </div>
             </form>

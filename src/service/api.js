@@ -30,28 +30,41 @@ export async function getAllPlants(page) {
 
 export async function getMeteoByCity(city) {
   let baseUrl = `https://www.meteosource.com/api/v1/free/point?place_id=${encodeURIComponent(city)}&sections=current%2Cdaily%2Calerts&language=en&units=metric&key=717rf9mgk8kvqvs814a9j4nsici5r767n9f2q5l7`;
-    if (city.trim().length < 2) {
+  if (city.trim().length < 2) {
     return { ok: false, message: "Please enter at least 2 characters." };
   }
   try {
-    let response = await fetch(baseUrl)
+    let response = await fetch(baseUrl);
     if (!response.ok) {
-      return { ok: false, message: `City "${city.trim()}" not found or weather unavailable.` };
+      return {
+        ok: false,
+        message: `City "${city.trim()}" not found or weather unavailable.`,
+      };
     }
-    let weather=await toWeather(await response.json())
+    let weather = await toWeather(await response.json());
     return { ok: true, data: weather };
   } catch (error) {
-    return { ok: false, message: "Unable to connect. Check your internet connection." };
+    return {
+      ok: false,
+      message: "Unable to connect. Check your internet connection.",
+    };
   }
 }
 
 async function toWeather(weather) {
   return {
-    timezone:weather.timezone.split("/")[0].toString(),
+    timezone: weather.timezone.split("/")[0].toString(),
     summary: weather.current.summary,
     temperature: weather.current.temperature,
     windSpead: weather.current.wind.speed,
     precipitation: weather.current.precipitation.total,
-    dailySummary:weather.daily.data[0].summary
+    dailySummary: weather.daily.data[0].summary,
   };
+}
+
+export async function getPlant(id) {
+  return await request("GET",`/plants/${id}`)
+}
+export async function updatePlant(plant) {
+  return await request("PUT",`/plants/${plant.id}`,plant)
 }
