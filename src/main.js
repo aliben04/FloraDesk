@@ -8,38 +8,49 @@ import {
   hideWeather,
   showLoading,
 } from "./ui.js";
-import { validateForm, validateRegex, validNameExist, validSelect } from "./validation.js";
+import { validateForm } from "./validation.js";
 
 let totalePages = document.querySelector("#totalePages");
 let nbrPage = document.querySelector("#nbrPage");
 let nextP = document.querySelector("#nextP");
 let previous = document.querySelector("#previous");
-let allPlants = await request("GET", "/plants");
 
-let totalp = Math.ceil(allPlants.length / 9);
+let sort_plants=document.getElementById("sort-plants")
+let filter_category=document.getElementById("filter-category")
 
+let totalPages = 1;
+const LIMIT = 9;
 let page = 1;
 
-displayAll(page);
-
+displayAll(page,filter_category.value,sort_plants.value)
+refresh()
 nextP.addEventListener("click", () => {
-  if (page < totalp) {
+  if (page < totalPages) {
     page++;
-    displayAll(page);
-    nbrPage.textContent = page;
+    
+    refresh()
   }
 });
 
 previous.addEventListener("click", () => {
   if (page > 1) {
     page--;
-    displayAll(page);
-    nbrPage.textContent = page;
+    refresh()
   }
 });
 
+sort_plants.addEventListener("change",()=>{
+
+  refresh()
+})
+filter_category.addEventListener("change",()=>{
+   
+    refresh()
+
+})
+
 nbrPage.textContent = page;
-totalePages.textContent = totalp;
+
 
 afficherReferences();
 
@@ -151,3 +162,27 @@ form.addEventListener("submit",async (e)=>{
      console.log(error.message);
   }
 })
+
+
+async function getTotalPages(category) {
+  const url = category === "all"
+    ? `/plants`
+    : `/plants?category=${encodeURIComponent(category)}`;
+
+  const plants = await request("GET", url);
+  return Math.max(1, Math.ceil(plants.length / LIMIT)); // at least 1 page
+}
+
+async function refresh() {
+  totalPages = await getTotalPages(filter_category.value);
+
+  if (page > totalPages) page = totalPages;   // safety
+
+  await displayAll(page, filter_category.value, sort_plants.value);
+
+  previous.disabled = page === 1;
+  nextP.disabled = page === totalPages;
+
+  totalePages.textContent =totalPages
+  nbrPage.textContent =page
+}

@@ -1,4 +1,4 @@
-import { getAllPlants, request } from "./service/api.js";
+import { filtrage_tri, getAllPlants, request } from "./service/api.js";
 
 export function displayPlant(plant) {
   let listPlants = document.querySelector("#listPlants");
@@ -72,11 +72,11 @@ export function displayPlant(plant) {
               </div>`;
   listPlants.append(article);
 }
-export async function displayAll(page) {
+export async function displayAll(page,category,order) {
   try {
     let listPlants = document.querySelector("#listPlants");
     listPlants.textContent = "";
-    let data = await getAllPlants(page);
+    let data = await filtrage_tri(page,category,order);
     data.forEach((element) => {
       displayPlant(element);
     });
