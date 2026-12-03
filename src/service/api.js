@@ -77,9 +77,12 @@ export async function deletePlant(id) {
 }
 
 
-export async function filtrage_tri(page,category,order){
+export async function filtrage_tri(page,searchValeu,category,order){
   let route = `/plants?_page=${page}&_limit=9`;
 
+  if(searchValeu && searchValeu!==""){
+    route+=`&name=${searchValeu}&`
+  }
   if(category && category!=="all"){
     route+=`&category=${category}&`
   }

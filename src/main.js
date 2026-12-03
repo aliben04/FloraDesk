@@ -17,6 +17,7 @@ let previous = document.querySelector("#previous");
 
 let sort_plants=document.getElementById("sort-plants")
 let filter_category=document.getElementById("filter-category")
+let search=document.getElementById("inventory-search")
 
 let totalPages = 1;
 const LIMIT = 9;
@@ -45,6 +46,11 @@ sort_plants.addEventListener("change",()=>{
 })
 filter_category.addEventListener("change",()=>{
    
+    refresh()
+
+})
+search.addEventListener("input",()=>{
+   page =1
     refresh()
 
 })
@@ -164,21 +170,27 @@ form.addEventListener("submit",async (e)=>{
 })
 
 
-async function getTotalPages(category) {
-  const url = category === "all"
-    ? `/plants`
-    : `/plants?category=${encodeURIComponent(category)}`;
+async function getTotalPages(category,searchVa) {
+  let url = `/plants?`;
 
+  if (category !== "all") {
+    url += `category=${encodeURIComponent(category)}&`;
+  }
+
+  if (searchVa !== "") {
+    url += `name=${encodeURIComponent(searchVa)}&`;
+  }
   const plants = await request("GET", url);
   return Math.max(1, Math.ceil(plants.length / LIMIT)); // at least 1 page
 }
 
+
 async function refresh() {
-  totalPages = await getTotalPages(filter_category.value);
+  totalPages = await getTotalPages(filter_category.value,search.value);
 
   if (page > totalPages) page = totalPages;   // safety
 
-  await displayAll(page, filter_category.value, sort_plants.value);
+  await displayAll(page,search.value, filter_category.value, sort_plants.value);
 
   previous.disabled = page === 1;
   nextP.disabled = page === totalPages;
