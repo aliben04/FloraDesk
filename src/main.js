@@ -41,17 +41,22 @@ previous.addEventListener("click", () => {
 });
 
 sort_plants.addEventListener("change",()=>{
-
+  page =1
   refresh()
 })
 filter_category.addEventListener("change",()=>{
-   
+   page =1
     refresh()
 
 })
+let timerSearch;
 search.addEventListener("input",()=>{
-   page =1
+  clearTimeout(timerSearch);
+  timerSearch=setTimeout(async()=>{
+    page =1
     refresh()
+  },1000)
+   
 
 })
 
