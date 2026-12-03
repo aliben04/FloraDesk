@@ -19,6 +19,7 @@ export async function request(method, route, body = null) {
       throw new Error("API request failed");
     }
     let data = await response.json();
+    console.log(base_url)
     return data;
   } catch (error) {
     throw error;
@@ -73,4 +74,28 @@ export async function addPlant(plant) {
 }
 export async function deletePlant(id) {
   return await request("DELETE",`/plants/${id}`)
+}
+
+
+export async function filtrage_tri(page,category,order){
+  let route = `/plants?_page=${page}&_limit=9`;
+
+  if(category && category!=="all"){
+    route+=`&category=${category}&`
+  }
+
+  if(order==="name-asc"){
+     route += "_sort=name&_order=asc";
+  }else if(order==="stock-asc"){
+     route += "_sort=quantity&_order=asc";
+  }else if(order==="price-desc"){
+    route += "_sort=price&_order=desc"
+  }else if(order==="price-asc"){
+    route += "_sort=price&_order=asc"
+  }else{
+     route = route.endsWith("&") ? route.slice(0, -1) : route;
+  }
+
+  return await request("GET", route);
+
 }
