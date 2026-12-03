@@ -111,17 +111,6 @@ listPlants.addEventListener("click",async(e)=>{
     delete_modal.classList.remove("hidden")
   }
 })
-update.addEventListener("click",async()=>{
-
-  const newPlant={}
-  newPlant.id = idUpdate
-  for(let item of form.elements){
-        if (!item.name) continue;
-          newPlant[item.name] = item.value;
-    }
-    updatePlant(newPlant)
-
-})
 
 let yes = document.querySelector("#confirm-delete")
 let no = document.querySelector("#cancel-delete")
@@ -139,13 +128,6 @@ no.addEventListener("click",(e)=>{
 
 
 
-
-function validatName(name,regex){
-  if(regex.test(name)){
-    return true
-  }
-  return false
-}
 
 form.addEventListener("submit",async (e)=>{
   e.preventDefault()

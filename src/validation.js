@@ -8,7 +8,7 @@ export function validateRegex(input, regex) {
   input.classList.toggle("border-red-500", !isValid);
 
   if (error) {
-    error.textContent = isValid ? "" : `Invalid ${input.name}`;
+    error.innerHTML = isValid ? "" : `<i class="fa-regular fa-circle-xmark"></i> Invalid ${input.name}`;
     error.classList.toggle("text-red-500", !isValid);
   }
 
@@ -27,7 +27,7 @@ export async function validNameExist(name, currentId) {
   name.classList.toggle("border-red-500", exist);
 
   if (exist) {
-    error.textContent = exist ? `this name ${name.value} is already used` : "";
+    error.innerHTML = exist ? `<i class="fa-regular fa-circle-xmark"></i> this name ${name.value} is already used` : "";
     error.classList.toggle("text-red-500", exist);
     return false
   }
@@ -43,7 +43,7 @@ export function validSelect(select) {
   select.classList.toggle("border-red-500", isEmpty);
 
   if (error) {
-    error.textContent = isEmpty ? `Invalid ${select.name}` : "";
+    error.innerHTML = isEmpty ? `<i class="fa-regular fa-circle-xmark"></i> Invalid ${select.name}` : "";
     error.classList.toggle("text-red-500", isEmpty);
   }
 
