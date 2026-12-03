@@ -8,7 +8,7 @@ import {
   hideWeather,
   showLoading,
 } from "./ui.js";
-import { validateRegex, validNameExist, validSelect } from "./validation.js";
+import { validateForm, validateRegex, validNameExist, validSelect } from "./validation.js";
 
 let totalePages = document.querySelector("#totalePages");
 let nbrPage = document.querySelector("#nbrPage");
@@ -146,54 +146,26 @@ function validatName(name,regex){
   }
   return false
 }
-const nameRegex = /^[A-Za-zÀ-ÖØ-öø-ÿ]{2,}(?:[ '-][A-Za-zÀ-ÖØ-öø-ÿ]+)*$/;
-const quantityRegex = /^[1-9]\d{0,5}$/;
-const priceRegex = /^(?:0|[1-9]\d{0,6})(?:\.\d{1,2})?$/;
-const imageRegex =  /^https:\/\/\S+\.(png|jpe?g|webp|gif)$/i;
 
-
-validatName("Mentha piperita",nameRegex)
 form.addEventListener("submit",async (e)=>{
   e.preventDefault()
-  const nameInput = form.elements["name"];   // the input element
-  const scientificName = form.elements["scientificName"];   
-  const quantity = form.elements["quantity"];   
-  const price = form.elements["price"];  
-  const image = form.elements["image"];  
-  const category = form.elements["category"];  
-  const exposition = form.elements["exposition"];  
-
-  const validName = validateRegex(nameInput, nameRegex);
-  if(!validName) return ;           
-
-  const validExist = await validNameExist(nameInput);
-
-  let validScientif=validateRegex(scientificName,nameRegex)
-  let validQuantite=validateRegex(quantity,quantityRegex)
-  let validPrice=validateRegex(price,priceRegex)
-  let imageValid=validateRegex(image,imageRegex)
-  let categoryValid=validSelect(category)
-  let expositionValid=validSelect(exposition)
-
-
-  if(!categoryValid || !expositionValid || !validExist){
-    return
+  if(!(await validateForm(form,idUpdate))) return ;
+  const plant={}
+  for(let item of form.elements){
+    if (!item.name) continue;
+      plant[item.name] = item.value;
   }
-
-  if(validName && validScientif && validQuantite && validPrice && imageValid && categoryValid && expositionValid){
-    const newPlant={}
-    let cmp=1
-    newPlant.id = Date.now()
-    for(let item of form.elements){
-        if (!item.name) continue;
-          newPlant[item.name] = item.value;
-    }
-    try {
-      await addPlant(newPlant)
-    } catch (error) {
-      console.log(error.message)
+  try {
+    if(idUpdate){
+      plant.id=idUpdate
+      await updatePlant(plant)
+      idUpdate=null
+    }else{
+      plant.id = Date.now()
+      await addPlant(plant)
     }
     form.reset()
+  } catch (error) {
+     console.log(error.message);
   }
-  
 })
