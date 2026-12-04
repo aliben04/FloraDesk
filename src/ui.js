@@ -1,4 +1,5 @@
-import { filtrage_tri, getAllPlants, request } from "./service/api.js";
+import { setCity } from "./localStorage.js";
+import { filtrage_tri, getAllPlants, getMeteoByCity, request } from "./service/api.js";
 
 export function displayPlant(plant) {
   let listPlants = document.querySelector("#listPlants");
@@ -182,4 +183,36 @@ export function hideWeather() {
   weather_error.classList.add("hidden");
   clearWeather();
   document.querySelector("#weather-content").classList.add("hidden");
+}
+let weather_error_message = document.getElementById("weather-error-message");
+
+let weather_content =document.querySelector("#weather-content")
+export async function searchWeather(city) {
+  clearWeather();
+  weather_error.classList.add("hidden");
+  weather_content.classList.add("hidden");
+  showLoading();
+
+  try {
+    const [result] = await Promise.all([
+      getMeteoByCity(city),
+      sleep(800),
+    ]);
+
+    if (!result.ok) {
+      weather_content.classList.add("hidden");
+      weather_error.classList.remove("hidden");
+      weather_error_message.textContent = result.message;
+      return;
+    }
+
+    weather_content.classList.remove("hidden");
+    displayWeatherInfo(result.data, city);
+  } catch (error) {
+    weather_content.classList.add("hidden");
+    weather_error_message.textContent = "Something went wrong. Please try again.";
+    weather_error.classList.remove("hidden");
+  } finally {
+    hideLoading();
+  }
 }

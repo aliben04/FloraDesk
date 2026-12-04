@@ -1,3 +1,4 @@
+import { getCity, setCity } from "./localStorage.js";
 import { addPlant, deletePlant, getMeteoByCity, getPlant, request, updatePlant } from "./service/api.js";
 import {
   afficherReferences,
@@ -6,6 +7,7 @@ import {
   displayWeatherInfo,
   hideLoading,
   hideWeather,
+  searchWeather,
   showLoading,
 } from "./ui.js";
 import { validateForm } from "./validation.js";
@@ -67,9 +69,7 @@ afficherReferences();
 
 let timer;
 let city_search = document.getElementById("city-search");
-let weather_error_message = document.getElementById("weather-error-message");
-let weather_error = document.getElementById("weather-error");
-let weather_content =document.querySelector("#weather-content")
+
 city_search.addEventListener("input", () => {
   clearTimeout(timer);
   if (city_search.value.trim() === "") {
@@ -77,28 +77,14 @@ city_search.addEventListener("input", () => {
     return;
   }
 
-  timer = setTimeout(async () => {
-    clearWeather();
-    showLoading();
-    try {
-      const result = await getMeteoByCity(city_search.value);
-      if (result.ok) {
-        weather_content.classList.remove("hidden");
-        displayWeatherInfo(result.data, city_search.value);
-      } else {
-        weather_content.classList.add("hidden");
-        weather_error.classList.remove("hidden");
-        weather_error_message.textContent = result.message;
-      }
-    } catch (error) {
-      weather_error_message.textContent = "Something went wrong. Please try again.";
-      weather_error.classList.remove("hidden");
-    } finally {
-      hideLoading();
-    }
-  }, 500);
+  timer = setTimeout(async () => searchWeather(city_search.value), 500);
 });
 
+let lastCity=getCity()
+if(lastCity){
+  city_search.value=lastCity
+  searchWeather(lastCity)
+}
 let listPlants = document.querySelector("#listPlants");
 let update=document.querySelector("#update")
 let form=document.getElementById("form")
