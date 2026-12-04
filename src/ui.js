@@ -73,13 +73,13 @@ export function displayPlant(plant) {
   listPlants.append(article);
 }
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
-export async function displayAll(page, category, order) {
+export async function displayAll(page,search, category, order) {
   showLoadingplants();
   const listPlants = document.querySelector("#listPlants");
   listPlants.textContent = "";
   try {
     const [data] = await Promise.all([
-      filtrage_tri(page, category, order),
+      filtrage_tri(page,search, category, order),
       sleep(800),                    // minimum 800 ms of loading
     ]);
     data.forEach(displayPlant);

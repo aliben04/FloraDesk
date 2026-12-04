@@ -75,19 +75,24 @@ export async function deletePlant(id) {
 
 
 export async function filtrage_tri(page,searchValeu,category,order){
-  let route = `/plants?_page=${page}&_limit=9`;
+  let route = `/plants?_page=${page}&_limit=9&`;
 
   if(searchValeu.length>=2){
-    route+=`&name_like=${searchValeu}&`
+    route+=`name_like=${searchValeu}&`
   }
   if(category && category!=="all"){
-    route+=`&category=${category}&`
+    route+=`category=${category}&`
   }
 
   if(order==="name-asc"){
      route += "_sort=name&_order=asc";
+  }else if(order==="name-desc"){
+     route += "_sort=name&_order=desc";
   }else if(order==="stock-asc"){
      route += "_sort=quantity&_order=asc";
+  }
+  else if(order==="stock-desc"){
+     route += "_sort=quantity&_order=desc";
   }else if(order==="price-desc"){
     route += "_sort=price&_order=desc"
   }else if(order==="price-asc"){
