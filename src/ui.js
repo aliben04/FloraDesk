@@ -75,17 +75,25 @@ export function displayPlant(plant) {
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 export async function displayAll(page,search, category, order) {
   showLoadingplants();
+  
   const listPlants = document.querySelector("#listPlants");
   listPlants.textContent = "";
+  hideErrorPlants()
   try {
     const [data] = await Promise.all([
       filtrage_tri(page,search, category, order),
       sleep(800),                    // minimum 800 ms of loading
     ]);
     data.forEach(displayPlant);
+    if(data.length===0){
+     showErrorPlants("No plants found. Try another name or check the category.")
+      return
+    }else{
+      hideErrorPlants()
+    }
+
   } catch (error) {
     await sleep(800);
-    console.log(error.message);
     showErrorPlants(error.message)
   } finally {
     hideLoadingPlants();
@@ -97,8 +105,10 @@ export const afficherReferences = async () => {
   let totallPants = document.getElementById("totallPants");
   let totalUnit = document.getElementById("totalUnit");
   let totalPrix = document.getElementById("totalPrix");
-  totallPants.textContent = `${allPlants.length} Plants`;
-
+  let nbrPlant = document.getElementById("nbrPlant");
+  nbrPlant.textContent=allPlants.length
+  let totalR=allPlants.filter(p=>p.quantity>0).length
+  totallPants.textContent = `${totalR} Plants`;
   let prix = allPlants.reduce(
     (total, plant) => total + Number(plant.price) * Number(plant.quantity),
     0,
@@ -134,6 +144,9 @@ export function showErrorPlants(message) {
 
 export function hideLoadingPlants() {
   loaderPlants.classList.add("hidden");
+}
+function hideErrorPlants(){
+  plantsError.classList.add("hidden");
 }
 
 let weather_heading = document.querySelector("#weather-heading");

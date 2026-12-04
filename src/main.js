@@ -183,10 +183,10 @@ async function getTotalPages(category,searchVa) {
   }
 
   if (searchVa !== "") {
-    url += `name_like=${encodeURIComponent(searchVa)}&`;
+    url += `name=${encodeURIComponent(searchVa)}&`;
   }
   const plants = await request("GET", url);
-  return Math.max(1, Math.ceil(plants.length / LIMIT));
+  return Math.max(1, Math.ceil(plants.length / LIMIT)); 
 }
 
 
