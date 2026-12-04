@@ -72,31 +72,41 @@ export function displayPlant(plant) {
               </div>`;
   listPlants.append(article);
 }
-export async function displayAll(page,category,order) {
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+export async function displayAll(page, category, order) {
+  showLoadingplants();
+  const listPlants = document.querySelector("#listPlants");
+  listPlants.textContent = "";
   try {
-    let listPlants = document.querySelector("#listPlants");
-    listPlants.textContent = "";
-    let data = await filtrage_tri(page,category,order);
-    data.forEach((element) => {
-      displayPlant(element);
-    });
+    const [data] = await Promise.all([
+      filtrage_tri(page, category, order),
+      sleep(800),                    // minimum 800 ms of loading
+    ]);
+    data.forEach(displayPlant);
   } catch (error) {
-    confirm.log(error);
+    await sleep(800);
+    console.log(error.message);
+    showErrorPlants(error.message)
+  } finally {
+    hideLoadingPlants();
   }
 }
-let allPlants = await request("GET", "/plants");
+
 export const afficherReferences = async () => {
+  let allPlants = await request("GET", "/plants");
   let totallPants = document.getElementById("totallPants");
   let totalUnit = document.getElementById("totalUnit");
   let totalPrix = document.getElementById("totalPrix");
   totallPants.textContent = `${allPlants.length} Plants`;
 
   let prix = allPlants.reduce(
-    (total, plant) => total +Number( plant.price) * Number(plant.quantity),
+    (total, plant) => total + Number(plant.price) * Number(plant.quantity),
     0,
   );
-  let quantity = allPlants.reduce((totalQuantity, plant) =>      totalQuantity + Number(plant.quantity)
-  , 0);
+  let quantity = allPlants.reduce(
+    (totalQuantity, plant) => totalQuantity + Number(plant.quantity),
+    0,
+  );
   totalPrix.textContent = `${prix} DH `;
   totalUnit.textContent = `${quantity} Units`;
 };
@@ -106,10 +116,26 @@ export function showLoading() {
   loader.classList.remove("hidden");
   document.getElementById("weather-error").classList.add("hidden");
 }
-
 export function hideLoading() {
   loader.classList.add("hidden");
 }
+const loaderPlants = document.querySelector("#plants-loading");
+const plantsError = document.querySelector("#plants-error");
+const errorMessage = document.querySelector("#errorMessage");
+
+export function showLoadingplants() {
+  loaderPlants.classList.remove("hidden");
+}
+export function showErrorPlants(message) {
+  plantsError.classList.remove("hidden");
+  errorMessage.textContent=message
+
+}
+
+export function hideLoadingPlants() {
+  loaderPlants.classList.add("hidden");
+}
+
 let weather_heading = document.querySelector("#weather-heading");
 let temperature = document.querySelector("#temperature");
 let summary = document.querySelector("#summary");
@@ -117,6 +143,7 @@ let windSpead = document.querySelector("#windSpead");
 let precipitation = document.querySelector("#precipitation");
 let todayCity = document.querySelector("#todayCity");
 let dailySummary = document.querySelector("#dailySummary");
+
 export function displayWeatherInfo(weather, serachV) {
   weather_heading.textContent = `${weather.timezone} / ${serachV}`;
   temperature.textContent = `${weather.temperature}°C`;

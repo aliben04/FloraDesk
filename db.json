@@ -1,16 +1,6 @@
 {
   "plants": [
     {
-      "id": "plt-001",
-      "name": "Menthe Verte",
-      "scientificName": "Mentha spicata",
-      "category": "Aromatique",
-      "exposition": "Mi-ombre",
-      "quantity": "46",
-      "price": "15",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Minze.jpg/500px-Minze.jpg"
-    },
-    {
       "id": "plt-003",
       "name": "",
       "scientificName": "Ocimum basilicum",
@@ -1126,6 +1116,16 @@
       "quantity": "74",
       "price": "186",
       "image": "https://hips.hearstapps.com/hmg-prod/images/caladium-pink-splash-royalty-free-image-1720643818.jpg"
+    },
+    {
+      "name": "Kevin Fitzgerald",
+      "scientificName": "Darrel Scott",
+      "category": "Arbre fruitier",
+      "exposition": "Mi-ombre",
+      "quantity": "153",
+      "price": "102",
+      "image": "https://www.kisuk.ca.png",
+      "id": 1796310296162
     }
   ]
 }

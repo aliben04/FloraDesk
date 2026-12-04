@@ -12,14 +12,11 @@ export async function request(method, route, body = null) {
       options.body = JSON.stringify(body);
     }
 
-    let response = await fetch(base_url, options).catch((error) => {
-      throw new Error("Network error");
-    });
+    let response = await fetch(base_url, options)
     if (!response.ok) {
       throw new Error("API request failed");
     }
     let data = await response.json();
-    console.log(base_url)
     return data;
   } catch (error) {
     throw error;
@@ -80,8 +77,8 @@ export async function deletePlant(id) {
 export async function filtrage_tri(page,searchValeu,category,order){
   let route = `/plants?_page=${page}&_limit=9`;
 
-  if(searchValeu && searchValeu!==""){
-    route+=`&name=${searchValeu}&`
+  if(searchValeu.length>=2){
+    route+=`&name_like=${searchValeu}&`
   }
   if(category && category!=="all"){
     route+=`&category=${category}&`
@@ -100,5 +97,6 @@ export async function filtrage_tri(page,searchValeu,category,order){
   }
 
   return await request("GET", route);
+  
 
 }

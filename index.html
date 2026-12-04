@@ -335,7 +335,7 @@
                     <p
                       id="totallPants"
                       class="mt-2 text-2xl sm:text-3xl font-bold text-[#2E2420] tabular-nums"
-                    ></p>
+                    >--</p>
                   </div>
                   <div
                     class="w-12 h-12 rounded-xl bg-[#E8D5B7]/55 text-[#4A5D3A] flex items-center justify-center shrink-0"
@@ -390,7 +390,7 @@
                       id="totalUnit"
                       class="mt-2 text-2xl sm:text-3xl font-bold text-[#2E2420] tabular-nums"
                     >
-                      1,250 units
+                      -- units
                     </p>
                   </div>
                   <div
@@ -444,7 +444,7 @@
                       id="totalPrix"
                       class="mt-2 text-2xl sm:text-3xl font-bold text-[#2E2420] tabular-nums"
                     >
-                      25,800 DH
+                      -- DH
                     </p>
                   </div>
                   <div
@@ -920,7 +920,44 @@
             <div
               id="listPlants"
               class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6"
-            ></div>
+            >
+              
+            </div>
+            <!-- Loading State (add "hidden" class to hide when not loading) -->
+              <div
+                id="plants-loading"
+                class="hidden col-span-full flex flex-col items-center justify-center gap-3 min-h-[240px] py-12 px-6 bg-white rounded-2xl border border-[#EDE4D8] text-center"
+              >
+                <div
+                  class="h-10 w-10 rounded-full border-4 border-[#E8D5B7] border-t-[#C2603E] animate-spin"
+                  
+                ></div>
+                <p class="text-sm font-medium text-[#7A6E66]">
+                  Loading plants...
+                </p>
+              </div>
+              <div
+                id="plants-error"
+                role="alert"
+                aria-live="assertive"
+                class="hidden col-span-full flex flex-col items-center justify-center gap-4 min-h-[240px] py-10 px-6 bg-[#DC2626]/5 rounded-2xl border border-[#DC2626]/25 text-center"
+              >
+                <div
+                  class="flex h-12 w-12 items-center justify-center rounded-full bg-[#DC2626]/10 text-[#DC2626]"
+                >
+                  <i class="text-2xl fa-solid fa-circle-exclamation"></i>
+                </div>
+
+                <div class="max-w-md space-y-1">
+                  <h3 class="text-base font-bold text-[#2E2420]">
+                    Something went wrong
+                  </h3>
+                  <p id="errorMessage" class="text-sm text-[#7A6E66]">
+                    
+                  </p>
+                </div>
+
+              </div>
 
             <!-- Pagination -->
             <div class="pt-4 flex flex-col items-center gap-3">

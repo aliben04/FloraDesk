@@ -183,17 +183,17 @@ async function getTotalPages(category,searchVa) {
   }
 
   if (searchVa !== "") {
-    url += `name=${encodeURIComponent(searchVa)}&`;
+    url += `name_like=${encodeURIComponent(searchVa)}&`;
   }
   const plants = await request("GET", url);
-  return Math.max(1, Math.ceil(plants.length / LIMIT)); // at least 1 page
+  return Math.max(1, Math.ceil(plants.length / LIMIT));
 }
 
 
 async function refresh() {
   totalPages = await getTotalPages(filter_category.value,search.value);
 
-  if (page > totalPages) page = totalPages;   // safety
+  if (page > totalPages) page = totalPages;  
 
   await displayAll(page,search.value, filter_category.value, sort_plants.value);
 
