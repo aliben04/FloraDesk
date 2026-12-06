@@ -4,7 +4,7 @@ FloraDesk is a responsive plant inventory management dashboard built with HTML5,
 
 ## Screenshot
 
-![Screenshot](./screenshot.png)
+![Screenshot](./img/Capture%20d’écran_6-12-2026_121535_127.0.0.1.jpeg)
 
 ## Features
 
@@ -84,4 +84,4 @@ FloraDesk/
 
 ## Live Demo
 
-[Live Demo](YOUR_LINK_HERE)
+[Live Demo](https://github.com/aliben04/FloraDesk.git)
