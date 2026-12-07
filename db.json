@@ -1123,9 +1123,19 @@
       "category": "Arbre fruitier",
       "exposition": "Plein soleil",
       "quantity": "346",
-      "price": "990",
+      "price": "400",
       "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Ocimum_basilicum_8zz.jpg/500px-Ocimum_basilicum_8zz.jpg",
       "id": 1796400010444
+    },
+    {
+      "name": "Abigail Carver",
+      "scientificName": "Moses Gilliam",
+      "category": "Plante ornementale",
+      "exposition": "Lumière indirecte",
+      "quantity": "762",
+      "price": "375",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Ocimum_basilicum_8zz.jpg/500px-Ocimum_basilicum_8zz.jpg",
+      "id": 1796560310578
     }
   ]
 }

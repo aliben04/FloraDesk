@@ -51,9 +51,9 @@ export function validSelect(select) {
 }
 
 const nameRegex = /^[A-Za-zÀ-ÖØ-öø-ÿ]{2,}(?:[ '-][A-Za-zÀ-ÖØ-öø-ÿ]+)*$/;
-const quantityRegex = /^[1-9]\d{0,5}$/;
-const priceRegex = /^(?:0|[1-9]\d{0,6})(?:\.\d{1,2})?$/;
-const imageRegex =  /^https:\/\/\S+\.(png|jpe?g|webp|gif)$/i;
+const quantityRegex = /^[0-9]\d{0,5}$/;
+const priceRegex = /^[1-9]\d{0,6}$/;
+const imageRegex =  /^https:\/\/\S+$/i;
 
 export async function validateForm(form, editingId = null) {
   const { name, scientificName, quantity, price, image, category, exposition } = form.elements;

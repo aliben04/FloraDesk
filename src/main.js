@@ -1,14 +1,11 @@
 import { getCity, setCity } from "./localStorage.js";
-import { addPlant, deletePlant, getMeteoByCity, getPlant, request, updatePlant } from "./service/api.js";
+import { addPlant, deletePlant, getPlant, request, updatePlant } from "./service/api.js";
 import {
   afficherReferences,
-  clearWeather,
   displayAll,
-  displayWeatherInfo,
-  hideLoading,
   hideWeather,
   searchWeather,
-  showLoading,
+  
 } from "./ui.js";
 import { validateForm } from "./validation.js";
 
@@ -22,7 +19,7 @@ let filter_category=document.getElementById("filter-category")
 let search=document.getElementById("inventory-search")
 
 let totalPages = 1;
-const LIMIT = 9;
+const LIMIT = 12;
 let page = 1;
 
 displayAll(page,filter_category.value,sort_plants.value)
@@ -76,14 +73,14 @@ city_search.addEventListener("input", () => {
     hideWeather()
     return;
   }
-
+  setCity(city_search.value)
   timer = setTimeout(async () => searchWeather(city_search.value), 500);
 });
 
-let lastCity=getCity()
-if(lastCity){
-  city_search.value=lastCity
-  searchWeather(lastCity)
+const lastCity = getCity();
+if (lastCity) {
+  city_search.value = lastCity;
+  searchWeather(lastCity);
 }
 let listPlants = document.querySelector("#listPlants");
 let update=document.querySelector("#update")

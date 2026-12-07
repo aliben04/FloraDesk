@@ -1,9 +1,11 @@
 import { setCity } from "./localStorage.js";
-import { filtrage_tri, getAllPlants, getMeteoByCity, request } from "./service/api.js";
+import { filtrage_tri, getMeteoByCity, request } from "./service/api.js";
 
 export function displayPlant(plant) {
   let listPlants = document.querySelector("#listPlants");
   let article = document.createElement("article");
+  let color=colorStock(Number(plant.quantity))
+  console.log(Number(plant.quantity))
   article.className =
     "bg-white rounded-2xl border border-[#EDE4D8] shadow-[0_4px_18px_-4px_rgba(46,36,32,0.06)] hover:shadow-[0_10px_28px_-6px_rgba(46,36,32,0.1)] hover:border-[#C2603E]/40 transition-all overflow-hidden flex flex-col";
   article.innerHTML = `
@@ -38,7 +40,7 @@ export function displayPlant(plant) {
                         ${plant.exposition}
                       </span>
                     </div>
-                    <div class="p-2.5 rounded-xl bg-[#4A5D3A]/10 border border-[#4A5D3A]/20">
+                    <div class="p-2.5 rounded-xl ${color} border border-[#4A5D3A]/20">
                       <span class="block text-[#4A5D3A] font-medium">In Stock</span>
                       <span class="mt-1 block font-bold text-[#4A5D3A] tabular-nums">${plant.quantity} units</span>
                     </div>
@@ -73,6 +75,16 @@ export function displayPlant(plant) {
               </div>`;
   listPlants.append(article);
 }
+
+function colorStock(stock){
+  if(stock===0){
+    return "bg-red-100"
+  }else if(stock<5){
+    return "bg-blue-100"
+  }else{
+    return "bg-green-100"
+  }
+}
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 export async function displayAll(page,search, category, order) {
   showLoadingplants();
@@ -83,7 +95,7 @@ export async function displayAll(page,search, category, order) {
   try {
     const [data] = await Promise.all([
       filtrage_tri(page,search, category, order),
-      sleep(800),                    // minimum 800 ms of loading
+      sleep(800),                    
     ]);
     data.forEach(displayPlant);
     if(data.length===0){

@@ -23,7 +23,7 @@ export async function request(method, route, body = null) {
   }
 }
 export async function getAllPlants(page) {
-  return await request("GET", `/plants?_page=${page}&_limit=9`);
+  return await request("GET", `/plants?_page=${page}&_limit=12`);
 }
 
 export async function getMeteoByCity(city) {
@@ -75,7 +75,7 @@ export async function deletePlant(id) {
 
 
 export async function filtrage_tri(page,searchValeu,category,order){
-  let route = `/plants?_page=${page}&_limit=9&`;
+  let route = `/plants?_page=${page}&_limit=12&`;
 
   if(searchValeu.length>=2){
     route+=`name_like=${searchValeu}&`

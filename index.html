@@ -16,15 +16,15 @@
   <body
     class="font-['Plus_Jakarta_Sans',ui-sans-serif,system-ui,sans-serif] bg-[#FBF7F2] text-[#2E2420] antialiased selection:bg-[#E8D5B7] selection:text-[#2E2420]"
   >
-    <!-- ==================== APP SHELL ==================== -->
+    
     <div class="min-h-screen flex flex-col lg:flex-row">
-      <!-- ==================== SIDEBAR NAVIGATION ==================== -->
+      
       <aside
         aria-label="Primary Navigation"
         class="bg-white border-b border-[#EDE4D8] lg:border-b-0 lg:border-r lg:w-64 lg:fixed lg:inset-y-0 lg:left-0 lg:flex lg:flex-col lg:justify-between z-30 shadow-[0_2px_16px_-4px_rgba(46,36,32,0.05)]"
       >
         <div class="px-4 py-3.5 lg:p-6">
-          <!-- Brand Logo + Compact Mobile Location Badge -->
+    
           <div class="flex items-center justify-between lg:mb-8">
             <a
               href="#dashboard"
@@ -33,7 +33,7 @@
               <span
                 class="w-10 h-10 rounded-xl bg-[#C2603E] text-white flex items-center justify-center shadow-[0_4px_12px_-2px_rgba(194,96,62,0.35)]"
               >
-                <!-- Lucide: sprout -->
+               
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   class="w-5 h-5"
@@ -66,7 +66,7 @@
               </div>
             </a>
 
-            <!-- Mobile Compact Hub Badge -->
+           
             <span
               class="lg:hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#E8D5B7]/60 text-[#2E2420]"
             >
@@ -75,7 +75,7 @@
             </span>
           </div>
 
-          <!-- Navigation Links (Compact horizontal strip on mobile, vertical menu on desktop) -->
+          
           <nav aria-label="Main Menu" class="mt-3.5 lg:mt-0">
             <ul class="flex lg:flex-col gap-1.5 overflow-x-auto pb-1 lg:pb-0">
               <li class="shrink-0">
@@ -84,7 +84,7 @@
                   aria-current="page"
                   class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-[#C2603E] text-white shadow-[0_4px_12px_-3px_rgba(194,96,62,0.4)] transition-colors"
                 >
-                  <!-- Lucide: layout-dashboard -->
+                
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     class="w-4 h-4 shrink-0"
@@ -110,7 +110,7 @@
                   class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#7A6E66] hover:bg-[#FBF7F2] hover:text-[#2E2420] transition-colors"
                 >
                   <span class="flex items-center gap-3">
-                    <!-- Lucide: flower-2 -->
+                    
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       class="w-4 h-4 shrink-0 text-[#4A5D3A]"
@@ -143,7 +143,7 @@
                   href="#inventory"
                   class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#7A6E66] hover:bg-[#FBF7F2] hover:text-[#2E2420] transition-colors"
                 >
-                  <!-- Lucide: tags -->
+                  
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     class="w-4 h-4 shrink-0 text-[#4A5D3A]"
@@ -169,7 +169,7 @@
                   href="#weather"
                   class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#7A6E66] hover:bg-[#FBF7F2] hover:text-[#2E2420] transition-colors"
                 >
-                  <!-- Lucide: cloud-sun -->
+                  
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     class="w-4 h-4 shrink-0 text-[#C2603E]"
@@ -195,7 +195,7 @@
           </nav>
         </div>
 
-        <!-- Sidebar Footer: User Profile (Desktop) -->
+        
         <div class="hidden lg:block p-4 border-t border-[#EDE4D8]">
           <div
             class="flex items-center gap-3 p-2.5 rounded-xl bg-[#FBF7F2] border border-[#EDE4D8]"
@@ -207,7 +207,7 @@
             </div>
             <div class="min-w-0 flex-1">
               <p class="text-sm font-semibold text-[#2E2420] truncate">
-                Amine Benali
+                Ali Ben Ettoumi
               </p>
               <p class="text-xs text-[#7A6E66] truncate">Nursery Manager</p>
             </div>
@@ -219,16 +219,16 @@
         </div>
       </aside>
 
-      <!-- ==================== MAIN WORKSPACE ==================== -->
+      
       <div id="dashboard" class="flex-1 lg:pl-64 flex flex-col min-w-0">
-        <!-- ==================== TOP HEADER ==================== -->
+       
         <header
           class="top-0 z-20 bg-[#FBF7F2]/90 backdrop-blur-md border-b border-[#EDE4D8]"
         >
           <div
             class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
           >
-            <!-- Page Title & Welcome Message -->
+            
             <div>
               <h1
                 class="text-xl sm:text-2xl font-bold tracking-tight text-[#2E2420]"
@@ -243,15 +243,15 @@
           </div>
         </header>
 
-        <!-- ==================== MAIN CONTENT ==================== -->
+       
         <main
           class="flex-1 max-w-[1400px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8"
         >
-          <!-- ==================== KPI CARDS SECTION ==================== -->
+          
           <section aria-labelledby="kpi-heading">
             <h2 id="kpi-heading" class="sr-only">Key Inventory Metrics</h2>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-              <!-- KPI 1: Total References -->
+              
               <article
                 class="bg-white rounded-2xl border border-[#EDE4D8] p-5 sm:p-6 shadow-[0_4px_18px_-4px_rgba(46,36,32,0.06)] flex flex-col justify-between gap-4"
               >
@@ -270,7 +270,7 @@
                   <div
                     class="w-12 h-12 rounded-xl bg-[#E8D5B7]/55 text-[#4A5D3A] flex items-center justify-center shrink-0"
                   >
-                    <!-- Lucide: sprout -->
+                    
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       class="w-6 h-6"
@@ -293,19 +293,10 @@
                     </svg>
                   </div>
                 </div>
-                <div
-                  class="flex items-center justify-between pt-3 border-t border-[#F4ECE1] text-xs"
-                >
-                  <span class="text-[#7A6E66]">Active botanical varieties</span>
-                  <span
-                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-semibold bg-[#4A5D3A]/10 text-[#4A5D3A]"
-                  >
-                    +4 this month
-                  </span>
-                </div>
+              
               </article>
 
-              <!-- KPI 2: Total Quantity -->
+            
               <article
                 class="bg-white rounded-2xl border border-[#EDE4D8] p-5 sm:p-6 shadow-[0_4px_18px_-4px_rgba(46,36,32,0.06)] flex flex-col justify-between gap-4"
               >
@@ -326,7 +317,7 @@
                   <div
                     class="w-12 h-12 rounded-xl bg-[#E8D5B7]/55 text-[#C2603E] flex items-center justify-center shrink-0"
                   >
-                    <!-- Lucide: package -->
+                    
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       class="w-6 h-6"
@@ -347,19 +338,10 @@
                     </svg>
                   </div>
                 </div>
-                <div
-                  class="flex items-center justify-between pt-3 border-t border-[#F4ECE1] text-xs"
-                >
-                  <span class="text-[#7A6E66]">Stocked across 5 zones</span>
-                  <span
-                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-semibold bg-[#DC2626]/10 text-[#DC2626]"
-                  >
-                    2 low-stock SKUs
-                  </span>
-                </div>
+                
               </article>
 
-              <!-- KPI 3: Total Inventory Value -->
+              
               <article
                 class="bg-white rounded-2xl border border-[#EDE4D8] p-5 sm:p-6 shadow-[0_4px_18px_-4px_rgba(46,36,32,0.06)] flex flex-col justify-between gap-4"
               >
@@ -380,7 +362,7 @@
                   <div
                     class="w-12 h-12 rounded-xl bg-[#E8D5B7]/55 text-[#4A5D3A] flex items-center justify-center shrink-0"
                   >
-                    <!-- Lucide: wallet -->
+                    
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       class="w-6 h-6"
@@ -399,27 +381,18 @@
                     </svg>
                   </div>
                 </div>
-                <div
-                  class="flex items-center justify-between pt-3 border-t border-[#F4ECE1] text-xs"
-                >
-                  <span class="text-[#7A6E66]">Estimated retail valuation</span>
-                  <span
-                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-semibold bg-[#4A5D3A]/10 text-[#4A5D3A]"
-                  >
-                    +8.4% vs last mo
-                  </span>
-                </div>
+
               </article>
             </div>
           </section>
 
-          <!-- ==================== WEATHER WIDGET SECTION ==================== -->
+          
           <section
             id="weather"
             aria-labelledby="weather-heading"
             class="bg-white rounded-2xl border border-[#EDE4D8] shadow-[0_4px_18px_-4px_rgba(46,36,32,0.06)] overflow-hidden"
           >
-            <!-- Top: City Search Bar -->
+            
             <div
               class="px-5 sm:px-6 py-4 border-b border-[#EDE4D8] bg-[#FBF7F2]/60 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
             >
@@ -434,7 +407,7 @@
                 <span
                   class="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-[#7A6E66]"
                 >
-                  <!-- Lucide: search -->
+                
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     class="w-4 h-4"
@@ -459,7 +432,7 @@
               </div>
             </div>
 
-            <!-- Loading State -->
+            
             <div
               id="weather-loading"
               role="status"
@@ -481,7 +454,7 @@
               aria-live="assertive"
               class="hidden mx-5 sm:mx-6 my-5 p-4 rounded-xl bg-[#DC2626]/5 border border-[#DC2626]/25 text-sm font-medium text-[#DC2626] items-center gap-3"
             >
-              <!-- Lucide: alert-circle -->
+             
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 class="w-5 h-5 shrink-0"
@@ -500,18 +473,18 @@
               <span id="weather-error-message"></span>
             </div>
 
-            <!-- Weather Data Grid -->
+           
             <div
               id="weather-content"
               class=" hidden p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center"
             >
-              <!-- Left: City & Temperature -->
+              
               <div class="lg:col-span-5 flex flex-col gap-4">
                 <div class="flex items-center gap-4">
                   <div
                     class="w-14 h-14 rounded-2xl bg-[#C2603E] text-white flex items-center justify-center shrink-0 shadow-[0_4px_14px_-3px_rgba(194,96,62,0.4)]"
                   >
-                    <!-- Lucide: sun -->
+                   
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       class="w-7 h-7"
@@ -538,7 +511,7 @@
                     <div
                       class="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#C2603E]"
                     >
-                      <!-- Lucide: map-pin -->
+                      
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
                         class="w-3.5 h-3.5"
@@ -572,7 +545,7 @@
                 </div>
               </div>
 
-              <!-- Middle: Wind Speed & Precipitation -->
+              
               <div class="lg:col-span-3 grid grid-cols-2 lg:grid-cols-1 gap-3">
                 <div
                   class="flex items-center gap-3 p-3.5 rounded-xl bg-[#FBF7F2] border border-[#EDE4D8]"
@@ -580,7 +553,7 @@
                   <span
                     class="w-9 h-9 rounded-lg bg-[#E8D5B7]/60 text-[#2E2420] flex items-center justify-center shrink-0"
                   >
-                    <!-- Lucide: wind -->
+                   
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       class="w-4 h-4"
@@ -616,7 +589,7 @@
                   <span
                     class="w-9 h-9 rounded-lg bg-[#E8D5B7]/60 text-[#4A5D3A] flex items-center justify-center shrink-0"
                   >
-                    <!-- Lucide: cloud-rain -->
+                    
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       class="w-4 h-4"
@@ -650,14 +623,14 @@
                 </div>
               </div>
 
-              <!-- Right: Plant Care Recommendation -->
+              
               <div
                 class="lg:col-span-4 rounded-2xl bg-[#E8D5B7]/40 border border-[#E8D5B7] p-4 sm:p-5"
               >
                 <div
                   class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#4A5D3A]"
                 >
-                  <!-- Lucide: droplets -->
+                  
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     class="w-4 h-4"
@@ -688,13 +661,13 @@
             </div>
           </section>
 
-          <!-- ==================== PLANT INVENTORY SECTION ==================== -->
+          
           <section
             id="inventory"
             aria-labelledby="inventory-heading"
             class="space-y-5"
           >
-            <!-- Inventory Header & Primary Action -->
+            
             <div
               class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
             >
@@ -715,7 +688,7 @@
                 href="#add-plant"
                 class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#C2603E] hover:bg-[#A84F30] text-white text-sm font-semibold shadow-[0_4px_12px_-3px_rgba(194,96,62,0.4)] transition-colors shrink-0"
               >
-                <!-- Lucide: plus -->
+                
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   class="w-4 h-4"
@@ -734,11 +707,11 @@
               </a>
             </div>
 
-            <!-- Search, Category Filter & Sort Toolbar -->
+           
             <div
               class="bg-white rounded-2xl border border-[#EDE4D8] p-4 shadow-[0_4px_18px_-4px_rgba(46,36,32,0.05)] flex flex-col lg:flex-row gap-3 lg:items-center lg:justify-between"
             >
-              <!-- Inventory Search -->
+              
               <div class="relative flex-1 lg:max-w-md">
                 <label for="inventory-search" class="sr-only"
                   >Search plant inventory</label
@@ -746,7 +719,7 @@
                 <span
                   class="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-[#7A6E66]"
                 >
-                  <!-- Lucide: search -->
+                  
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     class="w-4 h-4"
@@ -770,11 +743,11 @@
                 />
               </div>
 
-              <!-- Category & Sort Dropdowns -->
+              
               <div
                 class="grid grid-cols-1 sm:grid-cols-2 gap-3 lg:flex lg:items-center"
               >
-                <!-- Category Filter -->
+                
                 <div class="relative">
                   <label for="filter-category" class="sr-only"
                     >Filter by category</label
@@ -810,7 +783,7 @@
                   </span>
                 </div>
 
-                <!-- Sort Dropdown -->
+                
                 <div class="relative">
                   <label for="sort-plants" class="sr-only"
                     >Sort inventory</label
@@ -848,14 +821,14 @@
               </div>
             </div>
 
-            <!-- Responsive Plant Cards Grid -->
+            
             <div
               id="listPlants"
               class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6"
             >
               
             </div>
-            <!-- Loading State (add "hidden" class to hide when not loading) -->
+            
               <div
                 id="plants-loading"
                 class="hidden col-span-full flex flex-col items-center justify-center gap-3 min-h-[240px] py-12 px-6 bg-white rounded-2xl border border-[#EDE4D8] text-center"
@@ -890,20 +863,20 @@
 
               </div>
 
-            <!-- Pagination -->
+            
             <div class="pt-4 flex flex-col items-center gap-3">
               <nav
                 aria-label="Pagination"
                 class="inline-flex items-center gap-1.5 sm:gap-2 p-1.5 bg-white border border-[#EDE4D8] rounded-xl shadow-[0_4px_18px_-4px_rgba(46,36,32,0.06)]"
               >
-                <!-- Previous Page (Disabled on Page 1) -->
+               
                 <button
                   type="button"
                   id="previous"
                   aria-label="Previous page"
                   class="inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#C2603E] hover:bg-[#A84F30] text-white shadow-[0_4px_12px_-3px_rgba(194,96,62,0.4)] transition-colors whitespace-nowrap"
                 >
-                  <!-- Lucide: chevron-left -->
+                  
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     class="w-4 h-4 shrink-0"
@@ -920,7 +893,7 @@
                   <span class="hidden sm:inline">Previous</span>
                 </button>
 
-                <!-- Current Page Indicator -->
+                
                 <span
                   aria-current="page"
                   class="px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-[#7A6E66] bg-[#E8D5B7]/35 tabular-nums whitespace-nowrap"
@@ -935,7 +908,7 @@
                   >
                 </span>
 
-                <!-- Next Page (Active) -->
+                
                 <button
                   id="nextP"
                   type="button"
@@ -943,7 +916,7 @@
                   class="inline-flex items-center justify-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#C2603E] hover:bg-[#A84F30] text-white shadow-[0_4px_12px_-3px_rgba(194,96,62,0.4)] transition-colors whitespace-nowrap"
                 >
                   <span class="hidden sm:inline">Next</span>
-                  <!-- Lucide: chevron-right -->
+                  
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     class="w-4 h-4 shrink-0"
@@ -962,13 +935,13 @@
             </div>
           </section>
 
-          <!-- ==================== ADD PLANT FORM SECTION ==================== -->
+        
           <section
             id="add-plant"
             aria-labelledby="add-plant-heading"
             class="bg-white rounded-2xl border border-[#EDE4D8] shadow-[0_4px_18px_-4px_rgba(46,36,32,0.06)] overflow-hidden"
           >
-            <!-- Form Header -->
+            
             <div
               id="formHeader" class="px-5 sm:px-7 py-5 border-b border-[#EDE4D8] flex items-center justify-between gap-4 bg-[#FBF7F2]/60"
             >
@@ -976,7 +949,7 @@
                 <span
                   class="w-10 h-10 rounded-xl bg-[#E8D5B7]/65 text-[#4A5D3A] flex items-center justify-center shrink-0"
                 >
-                  <!-- Lucide: leaf -->
+                 
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     class="w-5 h-5"
@@ -1015,10 +988,10 @@
               </span>
             </div>
 
-            <!-- Form Fields -->
+            
             <form action="#" method="post" class="p-5 sm:p-7 space-y-6" id="form">
               <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                <!-- Plant Name -->
+                
                 <div>
                   <label
                     for="plant-name"
@@ -1035,7 +1008,7 @@
                   <span class="error-message text-sm font-normal text-muted"></span>
                 </div>
 
-                <!-- Scientific Name -->
+                
                 <div>
                   <label
                     for="scientific-name"
@@ -1052,7 +1025,7 @@
                   <span class="error-message text-sm font-normal text-muted"></span>
                 </div>
 
-                <!-- Category -->
+                
                 <div>
                   <label
                     for="plant-category"
@@ -1079,7 +1052,7 @@
                   </div>
                 </div>
 
-                <!-- Exposure -->
+                
                 <div>
                   <label
                     for="plant-exposure"
@@ -1104,7 +1077,7 @@
                   </div>
                 </div>
 
-                <!-- Quantity -->
+                
                 <div>
                   <label
                     for="plant-quantity"
@@ -1122,7 +1095,7 @@
                   <span class="error-message text-sm font-normal text-muted"></span>
                 </div>
 
-                <!-- Unit Price -->
+               
                 <div>
                   <label
                     for="plant-price"
@@ -1144,7 +1117,7 @@
                   </div>
                 </div>
 
-                <!-- Image URL -->
+                
                 <div class="md:col-span-2">
                   <label
                     for="plant-image"
@@ -1162,7 +1135,7 @@
                 </div>
               </div>
 
-              <!-- Form Actions -->
+              
               <div
                 class="pt-4 border-t border-[#F4ECE1] flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-3"
               >
@@ -1193,7 +1166,7 @@
           </section>
         </main>
 
-        <!-- ==================== FOOTER ==================== -->
+        
         <footer
           class="max-w-[1400px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 border-t border-[#EDE4D8] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#7A6E66]"
         >
@@ -1203,8 +1176,7 @@
       </div>
     </div>
 
-    <!-- ==================== CONFIRM DELETE MODAL ==================== -->
-    <!-- add `hidden` here to hide the modal -->
+    
     <div
       id="delete-modal"
       role="dialog"
